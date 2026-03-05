@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cryptography Demo</title>
+
+<link rel="stylesheet" href="/src/output.css">
+
+<link rel="stylesheet" href="/src/output.css">
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"/>
+
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+<!-- HEADER -->
+<header class="bg-white shadow-md p-6 flex flex-col items-center gap-4">
+
+<div class="flex items-center gap-6">
+
+<img class="w-16 h-16"
+src="https://i.pinimg.com/1200x/31/9e/62/319e62c33e1ec7cdd296fae8b488bc44.jpg">
+
+<h1 class="text-2xl font-bold text-center">
+Royal University of Phnom Penh <br>
+Information Technology Engineering
+</h1>
+
+<img class="w-16 h-16"
+src="/img/image.png">
+
+</div>
+
+<h2 class="text-xl font-semibold">
+Encryption & Decryption Demo
+</h2>
+
+<p class="text-gray-600">Mr. LIM Seyha</p>
+
+</header>
+
+
+<!-- GROUP MEMBERS -->
+<section class="max-w-6xl mx-auto mt-10 grid md:grid-cols-2 gap-10">
+
+<div class="bg-white p-6 rounded-lg shadow">
+
+<h2 class="text-xl font-bold mb-4 text-blue-600">
+<i class="fa-solid fa-user mr-2"></i>Group Members
+</h2>
+
+<ul class="space-y-2">
+
+<li>Seum Sokneth</li>
+<li>Srue Nita</li>
+<li>Sour Borin</li>
+<li>Srean Soksotheanith</li>
+<li>Sam Karona</li>
+<li>Saban Bunnaroth</li>
+
+</ul>
+
+</div>
+
+
+<!-- CONTENT MENU -->
+<div class="bg-white p-6 rounded-lg shadow">
+
+<h2 class="text-xl font-bold mb-4 text-blue-600">
+Content
+</h2>
+
+<ul class="space-y-2">
+
+<li><a href="#caesar" class="hover:text-green-600">Caesar Cipher</a></li>
+<li><a href="#shift" class="hover:text-green-600">General Shift Cipher</a></li>
+<li><a href="#affine" class="hover:text-green-600">Affine Cipher</a></li>
+<li><a href="#transposition" class="hover:text-green-600">Transposition Cipher</a></li>
+<li><a href="#rsa-key" class="hover:text-green-600">RSA Key Generator</a></li>
+<li><a href="#rsa-encrypt" class="hover:text-green-600">RSA Encryption</a></li>
+
+</ul>
+
+</div>
+
+</section>
+
+
+<!-- CAESAR CIPHER -->
+<section id="caesar" class="max-w-4xl mx-auto mt-16 bg-white p-8 rounded-lg shadow">
+
+<h2 class="text-2xl font-bold mb-6">Caesar Cipher</h2>
+
+<input id="textInput"
+type="text"
+placeholder="Enter text..."
+class="w-full border p-3 rounded mb-4">
+
+<div class="flex gap-4">
+
+<button onclick="encryptTextDemo1()"
+class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+Encrypt
+</button>
+
+<button onclick="decryptTextDemo1()"
+class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">
+Decrypt
+</button>
+
+</div>
+
+<div id="result"
+class="mt-6 bg-yellow-200 p-4 rounded font-semibold">
+No Result
+</div>
+
+</section>
+
+
+<!-- GENERAL SHIFT -->
+<section id="shift"
+class="max-w-4xl mx-auto mt-16 bg-white p-8 rounded-lg shadow">
+
+<h2 class="text-2xl font-bold mb-6">General Shift Cipher</h2>
+
+<input id="textInput2"
+type="text"
+placeholder="Enter text..."
+class="w-full border p-3 rounded mb-3">
+
+<input id="keyInput"
+type="number"
+placeholder="Enter key (0-25)"
+class="w-full border p-3 rounded mb-4">
+
+<div class="flex gap-4 flex-wrap">
+
+<button onclick="encryptTextDemo2()"
+class="bg-blue-500 text-white px-4 py-2 rounded">
+Encrypt
+</button>
+
+<button onclick="decryptTextDemo2()"
+class="bg-red-500 text-white px-4 py-2 rounded">
+Decrypt
+</button>
+
+<button onclick="bruteForceAttack1()"
+class="bg-green-600 text-white px-4 py-2 rounded">
+Brute Force
+</button>
+
+</div>
+
+<div id="result2"
+class="mt-6 bg-yellow-200 p-4 rounded whitespace-pre-wrap">
+No Result
+</div>
+
+</section>
+
+
+<!-- AFFINE -->
+<section id="affine"
+class="max-w-4xl mx-auto mt-16 bg-white p-8 rounded-lg shadow">
+
+<h2 class="text-2xl font-bold mb-6">Affine Cipher</h2>
+
+<input id="textInput3"
+type="text"
+placeholder="Enter text"
+class="w-full border p-3 rounded mb-3">
+
+<input id="keyAInput"
+type="number"
+placeholder="Key a"
+class="w-full border p-3 rounded mb-3">
+
+<input id="keyBInput4"
+type="number"
+placeholder="Key b"
+class="w-full border p-3 rounded mb-4">
+
+<div class="flex gap-4 flex-wrap">
+
+<button onclick="encryptTextDemo3()" class="bg-blue-500 text-white px-4 py-2 rounded">
+Encrypt
+</button>
+
+<button onclick="decryptTextDemo3()" class="bg-red-500 text-white px-4 py-2 rounded">
+Decrypt
+</button>
+
+<button onclick="bruteForceAttack()" class="bg-green-600 text-white px-4 py-2 rounded">
+Brute Force
+</button>
+
+</div>
+
+<div id="result3"
+class="mt-6 bg-yellow-200 p-4 rounded max-h-64 overflow-auto">
+No Result
+</div>
+
+</section>
+
+
+<!-- TRANSPOSITION -->
+<section id="transposition"
+class="max-w-4xl mx-auto mt-16 bg-white p-8 rounded-lg shadow">
+
+<h2 class="text-2xl font-bold mb-6">Transposition Cipher</h2>
+
+<textarea id="inputText"
+rows="4"
+class="w-full border p-3 rounded mb-4"></textarea>
+
+<input id="key"
+type="number"
+class="w-full border p-3 rounded mb-4">
+
+<div class="flex gap-4">
+
+<button id="encryptBtn"
+class="bg-blue-500 text-white px-4 py-2 rounded">
+Encrypt
+</button>
+
+<button id="decryptBtn"
+class="bg-green-500 text-white px-4 py-2 rounded">
+Decrypt
+</button>
+
+</div>
+
+<textarea id="outputText"
+rows="4"
+class="w-full border p-3 rounded mt-4"
+readonly></textarea>
+
+</section>
+
+
+<!-- RSA KEYGEN -->
+<section id="rsa-key"
+class="max-w-4xl mx-auto mt-16 bg-white p-8 rounded-lg shadow">
+
+<h2 class="text-2xl font-bold mb-6">RSA Key Generator</h2>
+
+<input id="primeP"
+type="number"
+placeholder="Prime P"
+class="w-full border p-3 rounded mb-3">
+
+<input id="primeQ"
+type="number"
+placeholder="Prime Q"
+class="w-full border p-3 rounded mb-4">
+
+<button id="generateBtn"
+class="bg-blue-600 text-white px-4 py-2 rounded w-full">
+Generate Keys
+</button>
+
+<input id="publicKey"
+class="w-full border p-3 rounded mt-4"
+readonly>
+
+<input id="privateKey"
+class="w-full border p-3 rounded mt-3"
+readonly>
+
+</section>
+
+
+<!-- RSA ENCRYPT -->
+<section id="rsa-encrypt"
+class="max-w-4xl mx-auto mt-16 mb-20 bg-white p-8 rounded-lg shadow">
+
+<h2 class="text-2xl font-bold mb-6">
+RSA Encryption & Decryption
+</h2>
+
+<input id="primeP1" type="number" class="w-full border p-3 rounded mb-3">
+<input id="primeQ1" type="number" class="w-full border p-3 rounded mb-3">
+
+<button id="generateBtn1"
+class="bg-blue-500 text-white px-4 py-2 rounded w-full mb-4">
+Generate Keys
+</button>
+
+<input id="publicKey1" class="w-full border p-3 rounded mb-3" readonly>
+<input id="privateKey1" class="w-full border p-3 rounded mb-3" readonly>
+
+<input id="message1"
+placeholder="Message"
+class="w-full border p-3 rounded mb-4">
+
+<div class="flex gap-4">
+
+<button id="encryptBtn1"
+class="bg-green-600 text-white px-4 py-2 rounded">
+Encrypt
+</button>
+
+<button id="decryptBtn1"
+class="bg-yellow-500 text-white px-4 py-2 rounded">
+Decrypt
+</button>
+
+</div>
+
+<textarea id="outputText1"
+rows="4"
+class="w-full border p-3 rounded mt-4"></textarea>
+
+</section>
+
+
+<script src="Dm.js"></script>
+
+</body>
+</html>
